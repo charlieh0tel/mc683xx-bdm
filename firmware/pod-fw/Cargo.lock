@@ -920,9 +920,9 @@ dependencies = [
 
 [[package]]
 name = "mc683xx-target"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22d867669b6cb40bf2139a1ed24e693812cc13fbb1735a999e8789db9292f557"
+checksum = "7919c676d57c614d2bf9934da29fdd5aa911e172afe5988ae71ac7c4c4aa70c3"
 dependencies = [
  "thiserror",
 ]
