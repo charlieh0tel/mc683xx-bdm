@@ -61,7 +61,7 @@ uv build --wheel
 
 `make lint` checks `python/mc683xx_bdm/__init__.pyi` against the module
 with mypy's stubtest, and runs mypy, strict (`pyproject.toml`), on
-the stubs and tests.
+the stubs, `scripts/` (release.yml's wheel check) and tests.
 
 ## Debian package
 
