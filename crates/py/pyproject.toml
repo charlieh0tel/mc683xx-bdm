@@ -67,11 +67,13 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "UP", "B", "RUF"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["mc683xx_bdm", "conftest"]
+known-first-party = ["mc683xx_bdm", "conftest", "check_wheel_stubs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# scripts/ for its tests.
+pythonpath = ["scripts"]
 
 [tool.mypy]
 strict = true
-files = ["python", "tests"]
+files = ["python", "scripts", "tests"]
