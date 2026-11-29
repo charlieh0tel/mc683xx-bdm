@@ -20,7 +20,7 @@ release steps.
 | `hardware/` | the KiCad carrier and its revisions (`README.md`); `production/`, each release as ordered; `ee_tooling/`, the shared tooling (a submodule); `fastcheck.py`, a report on the BDM link's fast nets |
 | `docs/` | the host-pod protocol (`usb-protocol.md`), bring-up steps (`bring-up.md`), the pod on an HP 58503A (`58503a/`); the Oncore VP's notes are oncore-vp's ([board.md](https://github.com/charlieh0tel/oncore-vp/blob/main/docs/board.md), [test points](https://charlieh0tel.github.io/oncore-vp/oncore-vp-test-points.html)), images (`make render`) |
 | `packaging/` | the Debian changelog and the udev rule |
-| `scripts/` | `published-crates.sh`, for the release workflow |
+| `scripts/` | `published-crates.sh`, for the release workflow; `actionlint.sh`, for `make lint` |
 | `third_party/` | vendor documents and their provenance (`NOTICE`) |
 
 ## Build and test

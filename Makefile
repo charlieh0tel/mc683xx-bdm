@@ -84,11 +84,13 @@ size:
 # pytest, mypy's stubtest of the type stubs against the module and
 # strict mypy on the stubs and tests for the Python bindings
 # (crates/py), which uv builds with maturin; shellcheck on the shell
-# scripts; and the published packages' license texts, copies of the
-# root's (RELEASING.md).
+# scripts; actionlint on the workflows, shellcheck on their run: steps
+# (scripts/actionlint.sh fetches it); and the published packages'
+# license texts, copies of the root's (RELEASING.md).
 LICENSED_CRATES = proto host py
 # The shell scripts; .githooks/commit-msg is ee_tooling's.
-SHELL_SCRIPTS = scripts/published-crates.sh firmware/pod-fw/stack-peak .githooks/commit-msg
+SHELL_SCRIPTS = scripts/actionlint.sh scripts/published-crates.sh firmware/pod-fw/stack-peak \
+	.githooks/commit-msg
 
 lint:
 	@# No wildcard imports, `use super::*` in tests included (AGENTS.md):
@@ -97,6 +99,7 @@ lint:
 		echo "wildcard imports (above)"; exit 1; fi
 	@for crate in $(LICENSED_CRATES); do cmp LICENSE crates/$$crate/LICENSE || exit 1; done
 	shellcheck $(SHELL_SCRIPTS)
+	scripts/actionlint.sh
 	cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings
 	cargo clippy --locked -p mc683xx-bdm-py --all-targets --features python -- -D warnings
 	cd firmware/pod-fw && cargo fmt --check

@@ -268,7 +268,7 @@ mc683xx-bdm/
 ├── firmware/
 │   └── pod-fw/          # Pico / Pico 2 firmware, embassy-rp, PIO; its own workspace
 ├── packaging/           # Debian changelog, udev rule
-├── scripts/             # published-crates.sh, for the release workflow
+├── scripts/             # published-crates.sh (release workflow), actionlint.sh (make lint)
 ├── third_party/         # vendor manuals + NOTICE
 ├── Cargo.toml           # the host workspace
 ├── rust-toolchain.toml  # the toolchain, for both workspaces
