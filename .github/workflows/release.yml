@@ -132,16 +132,16 @@ jobs:
           if-no-files-found: error
 
   wheels-macos-windows:
-    # `wheels`' steps, for macOS and Windows, on a push to main or a
-    # tag only: a pull request builds Linux's wheels alone.
+    # `wheels`' steps, for macOS and Windows (no manylinux), on a push
+    # to main or a tag only: a pull request builds Linux's wheels alone.
     if: github.event_name != 'pull_request'
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, target: x86_64, test: false }
-          - { os: macos-latest, target: aarch64, test: true }
-          - { os: windows-latest, target: x64, test: false }
+          - { os: macos-latest, target: x86_64, manylinux: "", test: false }
+          - { os: macos-latest, target: aarch64, manylinux: "", test: true }
+          - { os: windows-latest, target: x64, manylinux: "", test: false }
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
