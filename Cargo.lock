@@ -344,9 +344,9 @@ dependencies = [
 
 [[package]]
 name = "mc683xx-cpu32"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fbd8c08a5ad645b70debdc0efdf08fc0d7a2066acdaed532d3f4161ef2193662"
+checksum = "72f3a76137a05f7c7a4494cadac4efe53eb136b4e50194743df5bbe96ab6a96a"
 dependencies = [
  "mc683xx-target",
  "postcard",
@@ -356,9 +356,9 @@ dependencies = [
 
 [[package]]
 name = "mc683xx-gdb"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "719a3135ef145736e5903b7925d99f8f52fdc2c8e0eed5d182279114b0452c96"
+checksum = "503841cd242ae70425f7195bab215b25b1e8a472908f7caf2258064640889ad8"
 dependencies = [
  "gdbstub",
  "mc683xx-cpu32",
@@ -368,9 +368,9 @@ dependencies = [
 
 [[package]]
 name = "mc683xx-target"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22d867669b6cb40bf2139a1ed24e693812cc13fbb1735a999e8789db9292f557"
+checksum = "7919c676d57c614d2bf9934da29fdd5aa911e172afe5988ae71ac7c4c4aa70c3"
 dependencies = [
  "serde",
  "thiserror",
