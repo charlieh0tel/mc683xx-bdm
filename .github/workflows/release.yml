@@ -228,7 +228,7 @@ jobs:
       # rust-toolchain.toml's.  Crates already published are excluded,
       # as cargo refuses the whole workspace otherwise.
       - run: |
-          published=$(sh scripts/published-crates.sh)
+          published=$(scripts/published-crates.sh)
           set --
           for name in $published; do
             echo "already on crates.io: $name"

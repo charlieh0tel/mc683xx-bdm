@@ -157,6 +157,12 @@
   and the stdlib before a hand-rolled helper.
 - Use typing and mypy (strict).
 
+## Shell
+
+- Use Google shell style.
+- Run shellcheck.  Ask before muting a warning; sometimes an exception
+  is warranted.
+
 ## GitHub
 
 - Link an HTML file in the repo from Markdown through
