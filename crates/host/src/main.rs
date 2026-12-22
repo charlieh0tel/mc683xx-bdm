@@ -80,12 +80,15 @@ const DEFAULT_POD: &str = "usb";
 /// bdm's version: crate version and git commit.
 const VERSION: &str = concat!(env!("CARGO_PKG_VERSION"), " ", env!("GIT_VERSION"));
 
+/// Ends `bdm --help`: `bdm` has no script mode (PLAN.md, Host).
+const SCRIPTING_HELP: &str = "For loops, timing or polling, use the Python module: pip install mc683xx-bdm";
+
 /// The CPU32 BDM pod (PLAN.md).
 ///
 /// Numbers are decimal, `0x` hexadecimal or `0b` binary, with `_`
 /// allowed between digits (`0xff_fa00`).
 #[derive(Debug, Parser)]
-#[command(name = "bdm", version = VERSION)]
+#[command(name = "bdm", version = VERSION, after_help = SCRIPTING_HELP)]
 struct Cli {
     /// The pod: `usb` (the only one connected), `usb:SERIAL` (the one
     /// with that serial number, `bdm list`), or a stand-in on

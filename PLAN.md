@@ -610,7 +610,8 @@ code and no `unsafe`; no USB request, so the protocol is unchanged.
   PyO3 over `PodTarget`, so a script keeps one pod open across calls
   and uses Python's loops and polling.  No script mode in `bdm`, which
   would be a language of its own, and no sharing of a pod between
-  processes: one process opens it, as USB allows.  The layer is thin:
+  processes: one process opens it, as USB allows.  `bdm --help` ends
+  by naming the module.  The layer is thin:
   each method is one `PodTarget` or `Pod` call, with the GIL released
   while it waits on the pod; register names, the protocol check and
   the pod's address (`PodAddress`, `usb:SERIAL` included) are

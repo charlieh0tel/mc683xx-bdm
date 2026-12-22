@@ -122,6 +122,29 @@ with mc683xx_bdm.Pod("usb") as pod:  # or "usb:SERIAL", "unix:/tmp/pod.sock"
   function code.
 - Types: `crates/py/python/mc683xx_bdm/__init__.pyi`.
 
+With the module installed on the pod's host, a script on standard input
+runs there over ssh with no file and no nested quoting. This one runs
+the target for 6 s, then 12 s, and reads two words after each:
+
+```
+ssh HOST python3 - <<'EOF'
+import time
+import mc683xx_bdm
+
+with mc683xx_bdm.Pod("usb") as pod:
+    for seconds in (6, 12):
+        pod.reset_with_breakpoint()
+        pod.go()
+        time.sleep(seconds)
+        print(seconds, pod.halt())
+        for address in (0xFFFA18, 0xFFF90C):
+            print(hex(address), hex(pod.bus_read(address, 2)))
+EOF
+```
+
+It leaves the target halted. An error ends it with a traceback and a
+nonzero exit status.
+
 `serve_gdb` serves one gdb session over the open pod, after a script
 has set the target up (chip selects, say). It returns
 `Ending.DETACHED` (running), `Ending.KILLED` (halted) or
