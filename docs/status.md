@@ -3,7 +3,8 @@
 ## Works
 
 On an MC68331 target (an HP 58503A, [58503a/](58503a/)), from a Linux
-host:
+host. The pod has been used on other units of the 58503A/Z3805A board
+too; these results are one 58503A's:
 
 - Reset into background mode, halt from running, go, and reset to run
   (`bdm reset --run`); a BKPT entry told from a BGND one (ATEMP).
@@ -24,6 +25,17 @@ host:
 - Releases: `bdm` on crates.io, the Python module on PyPI, and a `.deb`
   (`bdm`, the udev rule, the UF2) in each GitHub Release and the APT
   repository.
+
+On an 8-channel Motorola VP Oncore (an MC68331, 16.77 MHz system clock
+once its firmware runs), its BDM header wired by hand, with `bdm` 0.4.0
+and pod firmware 0.5.0 (oncore-vp's
+[memory-map.md](https://github.com/charlieh0tel/oncore-vp/blob/main/docs/memory-map.md)):
+
+- Its 256 KB flash and 8 KB EEPROM read, three identical reads of each.
+- Halt, go, gdb steps, and memory sampled while it tracked satellites.
+- Two hangs that only `bdm reset` recovered: a read outside every chip
+  select, and a step with interrupts unmasked into a handler's write to
+  the receiver's ASIC.
 
 ## Not yet tried
 
